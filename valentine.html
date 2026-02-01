@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Anushka ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { height:100vh; background:#ffb6c1; overflow:hidden; cursor:none; }
+
+/* Cursor hearts & sparkles */
+.heart, .sparkle {
+  position:fixed; pointer-events:none; font-size:18px; opacity:1;
+  animation:float 2s linear forwards;
+}
+@keyframes float { 0% {transform:translateY(0) scale(1); opacity:1;} 100% {transform:translateY(-80px) scale(1.3); opacity:0;} }
+
+/* Main container */
+.container { height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; }
+
+/* Hero image glow */
+.hero-img { width:180px; height:180px; border-radius:50%; object-fit:cover; margin-bottom:20px; border:5px solid rgba(255,255,255,0.7); box-shadow:0 10px 25px rgba(0,0,0,0.2); animation:glow 2s infinite alternate; }
+@keyframes glow { 0% { box-shadow:0 10px 25px rgba(0,0,0,0.2),0 0 15px rgba(255,255,255,0.3);} 100% { box-shadow:0 10px 25px rgba(0,0,0,0.2),0 0 30px rgba(255,255,255,0.8);} }
+
+h1 { font-size:2.5rem; color:white; margin-bottom:30px; }
+.buttons { display:flex; gap:20px; }
+button { font-size:1.4rem; padding:15px 40px; border:none; border-radius:40px; cursor:pointer; transition: transform 0.2s; }
+button:hover { transform: scale(1.1); }
+#yes { background:#ff4d6d; color:white; animation:btnBounce 2s infinite; }
+@keyframes btnBounce { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+
+#no { background:#eee; position:fixed; top:70%; left:55%; z-index:10; }
+.footer { position:fixed; bottom:20px; right:20px; font-size:1.3rem; color:white; }
+
+/* Celebration */
+#celebrate { display:none; position:fixed; inset:0; background:black; align-items:center; justify-content:center; flex-direction:column; animation:zoom 6s forwards; z-index:20; }
+@keyframes zoom { from{transform:scale(1);} to{transform:scale(1.08);} }
+#celebrate img { width:240px; border-radius:50%; margin-bottom:25px; }
+#celebrate h2 { color:white; font-size:2.2rem; text-align:center; }
+
+/* Confetti for fireworks */
+.confetti { position:fixed; width:8px; height:8px; border-radius:50%; z-index:999; pointer-events:none; }
+
+/* Responsive */
+@media (max-width:480px){ h1{font-size:1.8rem;} .hero-img{width:140px;height:140px;} button{font-size:1.1rem; padding:10px 25px;} }
+</style>
+</head>
+<body>
+
+<audio id="music" loop><source src="romantic.mp3" type="audio/mpeg"></audio>
+
+<div class="container" id="main">
+  <img src="anushka.jpg" alt="Anushka" class="hero-img">
+  <h1>Anushka will you be my Valentine 💖</h1>
+  <div class="buttons"><button id="yes">Yes</button></div>
+</div>
+
+<button id="no">No</button>
+<div class="footer">Just for Anushka 💕</div>
+
+<div id="celebrate">
+  <img src="yourphoto.jpg" alt="Anushka">
+  <h2>You made my day ❤️</h2>
+</div>
+
+<script>
+/* Cursor trailing hearts & sparkles */
+const heartSymbols = ["❤️","💖","💘","💝"];
+const sparkleSymbols = ["✨","💫","🌟"];
+document.addEventListener("mousemove", e=>{
+  for(let i=0;i<2;i++){ // 2 hearts per move
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+    heart.style.left=e.clientX + (Math.random()*20-10)+"px";
+    heart.style.top=e.clientY + (Math.random()*20-10)+"px";
+    heart.style.fontSize=(14+Math.random()*18)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+  if(Math.random()<0.5){ // occasional sparkle
+    const sp=document.createElement("div");
+    sp.className="sparkle";
+    sp.innerHTML = sparkleSymbols[Math.floor(Math.random()*sparkleSymbols.length)];
+    sp.style.left=e.clientX + (Math.random()*20-10)+"px";
+    sp.style.top=e.clientY + (Math.random()*20-10)+"px";
+    sp.style.fontSize=(12+Math.random()*12)+"px";
+    document.body.appendChild(sp);
+    setTimeout(()=>sp.remove(),1500);
+  }
+});
+
+/* No button movement */
+const no=document.getElementById("no");
+function moveNo(){
+  const btnWidth=no.offsetWidth, btnHeight=no.offsetHeight;
+  const x=Math.random()*(window.innerWidth-btnWidth);
+  const y=Math.random()*(window.innerHeight-btnHeight);
+  no.style.left=x+"px";
+  no.style.top=y+"px";
+}
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("touchstart",moveNo);
+
+/* Yes click: fireworks */
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("main").style.display="none";
+  no.style.display="none";
+  document.querySelector(".footer").style.display="none";
+
+  /* Music fade in */
+  const music=document.getElementById("music"); music.volume=0; music.play();
+  let vol=0; const fadeIn=setInterval(()=>{vol+=0.02;if(vol>=1){vol=1;clearInterval(fadeIn);}music.volume=vol;},100);
+
+  const c=document.getElementById("celebrate"); c.style.display="flex";
+
+  /* Firework burst from center */
+  const centerX=window.innerWidth/2;
+  const centerY=window.innerHeight/2;
+  for(let i=0;i<250;i++){
+    const conf=document.createElement("div");
+    conf.className="confetti";
+    conf.style.left=centerX+"px";
+    conf.style.top=centerY+"px";
+    const angle=Math.random()*2*Math.PI;
+    const speed=80+Math.random()*180;
+    const dx=Math.cos(angle)*speed;
+    const dy=Math.sin(angle)*speed;
+    conf.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    conf.style.width=(6+Math.random()*6)+"px";
+    conf.style.height=conf.style.width;
+    conf.animate([
+      { transform:`translate(0px,0px)`, opacity:1 },
+      { transform:`translate(${dx}px,${dy}px)`, opacity:0 }
+    ], { duration:2000+Math.random()*1500, easing:'ease-out', fill:'forwards' });
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),3500);
+  }
+};
+</script>
+
+</body>
+</html>
